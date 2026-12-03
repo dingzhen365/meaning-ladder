@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f2e9">
+<title>Meaning Ladder — change your mind, one word at a time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <header><a class="brand" href="./index.html" aria-label="Meaning Ladder home"><span class="mark">≋</span> MEANING LADDER<span class="edition">A GAME OF SHIFTING SENSES</span></a><nav><span id="edition"></span><button id="help">How to play <kbd>?</kbd></button><button id="sound" aria-label="Toggle sound">Sound off</button></nav></header>
+ <main id="board">
+  <section id="left"></section>
+  <section class="explore">
+   <div class="route"><div><span class="eyebrow">START</span><strong id="startWord"></strong></div><span class="route-arrow">⤳<small>SYNONYMS ONLY</small></span><div class="destination"><span class="eyebrow">TARGET</span><strong id="targetWord"></strong></div><button id="clue">Clue ↗</button></div>
+   <div class="web"><div class="web-caption"><span class="live-dot"></span> THE WORD WEB <span id="webCount"></span></div><canvas id="web" width="800" height="330" aria-label="Word web. Use the word chips below for keyboard access."></canvas><div class="legend"><span><i class="current-key"></i>you are here</span><span><i class="target-key"></i>your destination</span><span>? unexplored</span></div></div>
+   <div class="move-panel"><div class="move-heading"><span class="eyebrow" id="choicesTitle">SYNONYMS OF BRIGHT</span><span>Click a word or type your own ↓</span></div><div id="chips"></div><form id="guessForm"><label for="guess" class="sr-only">Next synonym</label><input id="guess" placeholder="Your next synonym…" autocomplete="off" spellcheck="false" maxlength="32"><button class="primary" type="submit">Climb <span>↗</span></button></form><p id="feedback" role="status" aria-live="polite"></p></div>
+  </section>
+ </main>
+ <footer><span><b>MEANING, NOT SPELLING.</b> A word can be a bridge between two worlds.</span><span><kbd>Enter</kbd> submit <kbd>H</kbd> hint <kbd>R</kbd> restart</span></footer>
+</div>
+<dialog id="how"><button class="close" id="closeHelp" aria-label="Close how to play">×</button><span class="eyebrow">THE RULES</span><h2>Same word.<br>Different world.</h2><p>Reach the target using synonyms. Every new word must mean the same as the word just before it, in at least one sense.</p><ol><li>Type a synonym + <b>Enter</b>, or click a chip or a neighbouring node.</li><li>Change senses to find a bridge. <b>Bright</b> can mean shining <em>or</em> clever.</li><li>Match par for <b>3 stars</b>; par + 1 earns 2, more earns 1. Each hint costs one star. Repeated words are refused.</li></ol><p class="note">This is a hand-made word web, not a dictionary. Only its linked pairs count. Use Clue for the target’s meaning; H for a hint and R to restart outside the word box; Escape leaves the word box. Escape closes this panel.</p><button class="primary" id="understood">Let’s climb ↗</button></dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
